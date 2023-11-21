@@ -1,9 +1,7 @@
 import os
 from flask import Flask, render_template, flash, request, redirect, url_for
 from werkzeug.utils import secure_filename
-import subprocess
 import json
-import logging
 from datetime import datetime
 import sqlite3
 from jinja2 import Template
@@ -76,7 +74,7 @@ def find_images_from_database(tags=None, date=None, to_date=None):
     tags = tags or []
     connexion = sqlite3.connect(get_database_path())
     cursor = connexion.cursor()
-    query = '''select filename, strftime('%Y-%m-%d', date)  from images
+    query = '''select filename, strftime('%Y-%m-%d', date) from images
 {% for t in tags %}
     inner join tagged_images as image_tag_{{loop.index}} on image_tag_{{loop.index}}.image_filename = images.filename
     inner join tags as tag_{{loop.index}} on tag_{{loop.index}}.id = image_tag_{{loop.index}}.tag_id
