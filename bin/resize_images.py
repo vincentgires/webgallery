@@ -36,6 +36,6 @@ def resize_file(filepath, outputdir):
 
 images = [
     os.path.join(arg_input, i) for i in sorted(os.listdir(arg_input))
-    if i.endswith('.jpg')]
+    if i.lower().endswith('.jpg')]
 for filepath in images:
     resize_file(filepath, arg_output)
