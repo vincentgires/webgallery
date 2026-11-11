@@ -1,5 +1,6 @@
 import os
-from flask import Flask, render_template, flash, request, redirect, url_for
+from flask import (
+Flask, render_template, flash, request, redirect, url_for, send_from_directory)
 from werkzeug.utils import secure_filename
 import subprocess
 import json
@@ -9,16 +10,24 @@ import sqlite3
 from jinja2 import Template
 
 app = Flask(__name__, template_folder='templates')
-app.add_url_rule(
-    ('/media' if os.environ.get('GALLERY_PATH')
-     else app.static_url_path + '/media'),
-    endpoint='media')
 
 
 def get_media_folderpath():
     folderpath = os.environ.get('GALLERY_PATH', app.static_folder)
     folderpath = os.path.join(folderpath, 'media')
     return folderpath
+
+
+app.add_url_rule(
+    '/media',
+    endpoint='media',
+    view_func=lambda: redirect('/media/'))
+
+app.add_url_rule(
+    '/media/<path:filename>',
+    endpoint='media_file',
+    view_func=lambda filename: send_from_directory(
+        get_media_folderpath(), filename))
 
 
 def get_json_files(directory):
